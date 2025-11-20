@@ -1,0 +1,20 @@
+*{
+    margin: 5px;
+ 
+}
+body{
+    background-color: black;
+ 
+}
+.header p{
+    color: white;
+    text-align: center;
+    font-size: 40px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+img{
+    width: 240px;
+    height: 220px;
+    border-radius: 5px;
+    gap: 10px;
+}

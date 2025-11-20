@@ -1,0 +1,136 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #050505;
+  color: #fff;
+}
+
+/* Navbar */
+.navbar {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  background-color: #050505;
+}
+
+.logo {
+  height: 90px;
+}
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+img{
+  width: 100px;
+  filter: contrast(150%)brightness(120%);
+}
+
+.language-select {
+ background-color:black;
+  border: 1px solid #888;
+  color: #fafafa;
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("netflix-homepage.jpg");
+  background-size: cover;
+  background-position: center;
+  z-index: -2;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: -1;
+}
+
+.hero-content {
+  max-width: 650px;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.hero-content h2 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+.email-form {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.email-form input {
+  flex: 1;
+  min-width: 250px;
+  padding: 15px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 3px;
+  outline: none;
+}
+.nextpg{
+  background-color:gold;
+  color: black;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 15px 25px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+/* Error message */
+.error-msg {
+  display: block;
+  color: #ffa00a;
+  margin-top: 10px;
+  font-size: 0.9rem;
+}

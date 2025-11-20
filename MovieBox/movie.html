@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MovieBox</title>
+  <link rel="stylesheet" href="movie.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">Movie<span>Box</span></div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Category</a>
+      <a href="#">LIVE</a>
+    </nav>
+    <div class="search-bar">
+      <input type="text" placeholder="Searching..." />
+      <button>🔍</button>
+    </div>
+    <a href="index.html" class="signin">Sign In</a>
+  </header>
+
+  <section class="banner">
+     <!--  Banner / Slider -->
+  <section class="banner">
+    <div class="slides">
+      <!-- Slide 1 -->
+      <div class="slide active">
+        <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80" alt="John Wick" />
+        <div class="banner-content">
+          <div class="tags">
+            <span>Action/Thriller</span>
+            <span>2019</span>
+            <span>2h 11min</span>
+            <span>4K</span>
+          </div>
+          <h1>John Wick: Chapter 3 - Parabellum</h1>
+        </div>
+      </div>
+  </section>
+
+  <section class="filters">
+    <select>
+      <option>All Genres</option>
+      <option>Action</option>
+      <option>Comedy</option>
+      <option>Adventure</option>
+      <option>Drama</option>
+    </select>
+
+    <select>
+      <option>All Years</option>
+      <option>2020</option>
+      <option>2021</option>
+      <option>2022</option>
+      <option>2023</option>
+      <option>2024</option>
+      <option>2025</option>
+    </select>
+
+    <div class="tabs">
+      <button class="active">Featured</button>
+      <button>Popular</button>
+      <button>Newest</button>
+    </div>
+  </section>
+
+  <section class="movies">
+    <div class="movie">
+      <img src="https://m.media-amazon.com/images/I/71niXI3lxlL._AC_SY679_.jpg" alt="Red Notice" />
+      <h4>Red Notice</h4>
+      <p>Action/Comedy • 2021</p>
+    </div>
+
+    <div class="movie">
+      <img src="https://i.pinimg.com/1200x/7e/64/0e/7e640eff44e895cda1580bdcf9baa28f.jpg" alt="Spider-Man" />
+      <h4>Spider-Man: Homecoming</h4>
+      <p>Action/Adventure • 2020</p>
+    </div>
+
+    <div class="movie">
+      <img src="https://i.pinimg.com/1200x/97/9d/60/979d6039593ae47af0ce2a0b0fc7ca7a.jpg" alt="Matrix" />
+      <h4>The Matrix Resurrections</h4>
+      <p>Sci-Fi • 2021</p>
+    </div>
+
+    <div class="movie">
+      <img src="https://i.pinimg.com/1200x/e3/0b/b7/e30bb7cbffcd8c1050a6ff4b2eafdb91.jpg" alt="Eternals" />
+      <h4>Men In Black</h4>
+      <p>Adventure/Action • 2021</p>
+    </div>
+
+    <div class="movie">
+      <img src="https://m.media-amazon.com/images/I/81p+xe8cbnL._AC_SY679_.jpg" alt="Dune" />
+      <h4>Dune: Part One</h4>
+      <p>Sci-Fi • 2021</p>
+    </div>
+
+    <div class="movie">
+      <img src="https://i.pinimg.com/736x/3b/5d/17/3b5d17da4f8d207beb8e4db08fbb3a31.jpg" alt="1917" />
+      <h4>1917</h4>
+      <p>War/Drama • 2019</p>
+    </div>
+
+     <div class="movie">
+      <img src="https://i.pinimg.com/736x/d1/cf/65/d1cf65296a5d542ec07856a60cd992ec.jpg" alt="1917" />
+      <h4>The Transporter 5</h4>
+      <p>Adventure/Action • 2021</p>
+    </div>
+
+    <div class="movie">
+      <img src="https://i.pinimg.com/736x/b6/9a/f7/b69af7e33fd92a53deaa8445897fde92.jpg" alt="1917" />
+      <h4>PRISON BREAK</h4>
+      <p>Action</p>
+    </div>
+
+    <div class="movie">
+      <img src="https://i.pinimg.com/736x/6c/67/68/6c67687c85f21b41bf7be1c620ea12e4.jpg" alt="1917" />
+      <h4>GHOST</h4>
+      <p>Drama</p>
+    </div>
+
+    <div class="movie">
+      <img src="https://i.pinimg.com/1200x/44/01/89/440189f24bc7b76e442c1e0fb331613f.jpg" alt="1917" />
+      <h4>FAST X FURIOUS</h4>
+      <p>Drama</p>
+    </div>
+
+    <div class="movie">
+      <img src="https://i.pinimg.com/736x/3d/53/e7/3d53e74cd15edea57d45bbf338deae89.jpg" alt="1917" />
+      <h4>BRAD PITT</h4>
+      <p>Action</p>
+    </div>
+
+    <div class="movie">
+      <img src="https://i.pinimg.com/1200x/60/46/c3/6046c34d025dbc3e7b32605aa3afaec6.jpg" alt="1917" />
+      <h4>Black Site</h4>
+      <p>Action</p>
+    </div>
+
+  </section>
+
+  <script src="script.js">
+    // Highlight selected tab
+document.querySelectorAll(".tabs button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelector(".tabs .active").classList.remove("active");
+    btn.classList.add("active");
+  });
+});
+
+  </script>
+</body>
+</html>

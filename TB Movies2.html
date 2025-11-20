@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TB Movies</title>
+    <link rel="stylesheet" href="TB Movies2.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <img
+        src="file_0000000053ac71f5895379b00dac9273-removebg-preview.png"
+        alt="Netflix Logo"
+        class="logo"
+      />
+      <div class="nav-buttons">
+        <!-- <select class="language-select" id="languageSelect">
+          <option value="en">English</option>
+          <option value="yu">Yoruba</option>
+        </select> -->
+
+        <select name="country" id="countrySelect">
+          <option value="">Select a country</option>
+          <option value="">Nigeria</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="overlay"></div>
+      <div class="hero-bg"></div>
+
+      <div class="hero-content">
+        <h1 id="heroTitle">Unlimited movies, TV shows, and more.</h1>
+        <h2 id="heroSubtitle">Watch anywhere. Cancel anytime.</h2>
+        <p id="heroText">
+          Ready to watch? Enter your email to create or restart your membership.
+        </p>
+
+        <form id="email-form">
+          <!-- <a href="" class="nextpg" id="submit">Get Started</a> -->
+          <div class="email-form">
+            <input type="email" id="emailInput" placeholder="Email address" />
+            <a href="#" class="nextpg" id="submit">Get Started</a>
+          </div>
+        </form>
+      </div>
+    </section>
+    <script>
+      const countries = [
+        "Afghanistan",
+        "Albania",
+        "Algeria",
+        "Andorra",
+        "Angola",
+        "Argentina",
+        "Armenia",
+        "Australia",
+        "Austria",
+        "Azerbaijan",
+        "Bahamas",
+        "Bahrain",
+        "Bangladesh",
+        "Barbados",
+        "Belarus",
+        "Belgium",
+        "Belize",
+        "Benin",
+        "Bhutan",
+        "Bolivia",
+        "Bosnia and Herzegovina",
+        "Botswana",
+        "Brazil",
+        "Brunei",
+        "Bulgaria",
+        "Burkina Faso",
+        "Burundi",
+        "Cambodia",
+        "Cameroon",
+        "Canada",
+        "Cape Verde",
+        "Central African Republic",
+        "Chad",
+        "Chile",
+        "China",
+        "Colombia",
+        "Comoros",
+        "Congo (Brazzaville)",
+        "Congo (Kinshasa)",
+        "Costa Rica",
+        "Croatia",
+        "Cuba",
+        "Cyprus",
+        "Czech Republic",
+        "Denmark",
+        "Djibouti",
+        "Dominica",
+        "Dominican Republic",
+        "Ecuador",
+        "Egypt",
+        "El Salvador",
+        "Equatorial Guinea",
+        "Eritrea",
+        "Estonia",
+        "Eswatini",
+        "Ethiopia",
+        "Fiji",
+        "Finland",
+        "France",
+        "Gabon",
+        "Gambia",
+        "Georgia",
+        "Germany",
+        "Ghana",
+        "Greece",
+        "Grenada",
+        "Guatemala",
+        "Guinea",
+        "Guinea-Bissau",
+        "Guyana",
+        "Haiti",
+        "Honduras",
+        "Hungary",
+        "Iceland",
+        "India",
+        "Indonesia",
+        "Iran",
+        "Iraq",
+        "Ireland",
+        "Israel",
+        "Italy",
+        "Ivory Coast",
+        "Jamaica",
+        "Japan",
+        "Jordan",
+        "Kazakhstan",
+        "Kenya",
+        "Kiribati",
+        "Kuwait",
+        "Kyrgyzstan",
+        "Laos",
+        "Latvia",
+        "Lebanon",
+        "Lesotho",
+        "Liberia",
+        "Libya",
+        "Liechtenstein",
+        "Lithuania",
+        "Luxembourg",
+        "Madagascar",
+        "Malawi",
+        "Malaysia",
+        "Maldives",
+        "Mali",
+        "Malta",
+        "Marshall Islands",
+        "Mauritania",
+        "Mauritius",
+        "Mexico",
+        "Micronesia",
+        "Moldova",
+        "Monaco",
+        "Mongolia",
+        "Montenegro",
+        "Morocco",
+        "Mozambique",
+        "Myanmar",
+        "Namibia",
+        "Nauru",
+        "Nepal",
+        "Netherlands",
+        "New Zealand",
+        "Nicaragua",
+        "Niger",
+        "Nigeria",
+        "North Korea",
+        "North Macedonia",
+        "Norway",
+        "Oman",
+        "Pakistan",
+        "Palau",
+        "Panama",
+        "Papua New Guinea",
+        "Paraguay",
+        "Peru",
+        "Philippines",
+        "Poland",
+        "Portugal",
+        "Qatar",
+        "Romania",
+        "Russia",
+        "Rwanda",
+        "Saint Kitts and Nevis",
+        "Saint Lucia",
+        "Saint Vincent and the Grenadines",
+        "Samoa",
+        "San Marino",
+        "Sao Tome and Principe",
+        "Saudi Arabia",
+        "Senegal",
+        "Serbia",
+        "Seychelles",
+        "Sierra Leone",
+        "Singapore",
+        "Slovakia",
+        "Slovenia",
+        "Solomon Islands",
+        "Somalia",
+        "South Africa",
+        "South Korea",
+        "South Sudan",
+        "Spain",
+        "Sri Lanka",
+        "Sudan",
+        "Suriname",
+        "Sweden",
+        "Switzerland",
+        "Syria",
+        "Taiwan",
+        "Tajikistan",
+        "Tanzania",
+        "Thailand",
+        "Timor-Leste",
+        "Togo",
+        "Tonga",
+        "Trinidad and Tobago",
+        "Tunisia",
+        "Turkey",
+        "Turkmenistan",
+        "Tuvalu",
+        "Uganda",
+        "Ukraine",
+        "United Arab Emirates",
+        "United Kingdom",
+        "United States",
+        "Uruguay",
+        "Uzbekistan",
+        "Vanuatu",
+        "Vatican City",
+        "Venezuela",
+        "Vietnam",
+        "Yemen",
+        "Zambia",
+        "Zimbabwe",
+      ];
+      const select = document.getElementById("countrySelect");
+      countries.forEach((country) => {
+        const option = document.createElement("option");
+        option.value = country;
+        option.textContent = country;
+        select.appendChild(option);
+      });
+
+      const languageSelect = document.getElementById("languageSelect");
+      const heroTitle = document.getElementById("heroTitle");
+      const heroSubtitle = document.getElementById("heroSubtitle");
+      const heroText = document.getElementById("heroText");
+      const getStartedBtn = document.getElementById("getStartedBtn");
+      const emailinput = document.getElementById("emailInput");
+      const errorMsg = document.getElementById("errorMsg");
+
+      // Language text data
+      const translations = {
+        en: {
+          signIn: "Sign In",
+          title: "Unlimited movies, TV shows, and more.",
+          subtitle: "Watch anywhere. Cancel anytime.",
+          text: "Ready to watch? Enter your email to create or restart your membership.",
+          getStarted: "Get Started >",
+          placeholder: "Email address",
+          errorEmpty: "Please enter your email address.",
+          errorInvalid: "Please enter a valid email address.",
+        },
+        fr: {
+          signIn: "Se connecter",
+          title: "Films, séries et plus encore, en illimité.",
+          subtitle: "Regardez n'importe où. Annulez à tout moment.",
+          text: "Prêt à regarder ? Saisissez votre e-mail pour créer ou redémarrer votre abonnement.",
+          getStarted: "Commencer >",
+          placeholder: "Adresse e-mail",
+          errorEmpty: "Veuillez entrer votre adresse e-mail.",
+          errorInvalid: "Veuillez entrer une adresse e-mail valide.",
+        },
+        es: {
+          signIn: "Iniciar sesión",
+          title: "Películas, series y mucho más, sin límites.",
+          subtitle: "Mira en cualquier lugar. Cancela cuando quieras.",
+          text: "¿Listo para mirar? Ingresa tu correo electrónico para crear o reiniciar tu membresía.",
+          getStarted: "Comenzar >",
+          placeholder: "Correo electrónico",
+          errorEmpty: "Por favor, ingrese su correo electrónico.",
+          errorInvalid: "Por favor, ingrese un correo electrónico válido.",
+        },
+      };
+
+      // Change language dynamically
+      languageSelect.addEventListener("change", () => {
+        const lang = languageSelect.value;
+        const t = translations[lang];
+
+        signInBtn.textContent = t.signIn;
+        heroTitle.textContent = t.title;
+        heroSubtitle.textContent = t.subtitle;
+        heroText.textContent = t.text;
+        getStartedBtn.textContent = t.getStarted;
+        emailInput.placeholder = t.placeholder;
+        errorMsg.textContent = ""; // clear old error when switching
+      });
+
+      // Email validation
+      const emailInput = document.querySelector("#emailInput");
+      const submitBtn = document.querySelector("#submit");
+
+      // Check if elements exist
+      console.log("emailInput:", emailInput);
+      console.log("submitBtn:", submitBtn);
+
+      // Add a click event listener
+      submitBtn.addEventListener("click", function (e) {
+        e.preventDefault(); // stop link from reloading the page
+        console.log("Button clicked!");
+
+        if (!emailInput.value.trim()) {
+          alert("Please enter your email address.");
+        } else {
+          alert("You have entered an email address!");
+          window.location.href = "TB Movies1.html";
+        }
+      });
+    </script>
+  </body>
+</html>
